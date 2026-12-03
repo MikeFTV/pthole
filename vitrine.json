@@ -1,0 +1,12 @@
+{
+  "domaine": "outils de développement (hygiène des environnements Python)",
+  "description": "pthole lists the .pth lines and sitecustomize files that run code every time Python starts, and flags the ones that decode payloads, spawn processes or have no owning package.",
+  "sujets": ["python", "security", "supply-chain", "pth", "site-packages", "virtualenv", "cli"],
+  "preuves": [
+    "https://github.com/BerriAI/litellm/issues/24512",
+    "https://github.com/Root0ne/gguf-radar",
+    "https://github.com/itsthecsguy/ratchet",
+    "https://github.com/mradityasonicse/slopguard",
+    "https://github.com/Adjureee/mcp-bench"
+  ]
+}

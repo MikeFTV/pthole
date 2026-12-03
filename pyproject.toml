@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pthole"
+version = "0.1.0"
+description = "List the .pth lines and sitecustomize files that run code every time Python starts, and flag the suspicious ones."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "MikeFTV" }]
+keywords = ["python", "security", "pth", "supply-chain", "site-packages"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+pthole = "pthole.cli:main"
+
+[tool.setuptools]
+packages = ["pthole"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
