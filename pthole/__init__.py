@@ -1,3 +1,3 @@
 """pthole: find the code that runs every time Python starts."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
