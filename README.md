@@ -30,7 +30,7 @@ With no argument, pthole checks the interpreter you are running. This is the rea
 
 ```
 $ pthole
-pthole 0.1.0  1 site dir, 0 .pth files, 0 startup hooks
+pthole 0.1.1  1 site dir, 0 .pth files, 0 startup hooks
 
 Nothing suspicious runs at startup.
 ```

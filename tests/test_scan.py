@@ -171,3 +171,13 @@ def test_unreadable_site_dir_does_not_abort_scan(tmp_path, monkeypatch):
     report = S.scan()
     assert report.pth_files == 1
     assert by_file(report, "x.pth")[0].level == "danger"
+
+
+def test_site_dir_that_is_a_file_does_not_abort_scan(tmp_path, monkeypatch):
+    good = make_site(tmp_path, {"x.pth": PAYLOAD + "\n"}) / "lib" / "python3.11" / "site-packages"
+    not_a_dir = tmp_path / "file-not-dir"
+    not_a_dir.write_text("")
+    monkeypatch.setattr(S, "default_site_dirs", lambda: [str(not_a_dir), str(good)])
+    report = S.scan()
+    assert report.pth_files == 1
+    assert by_file(report, "x.pth")[0].level == "danger"
