@@ -215,7 +215,12 @@ def scan_site_dir(site_dir: str) -> Tuple[int, List[Finding]]:
     own = owners(site_dir)
     findings: List[Finding] = []
     pth_count = 0
-    for name in sorted(os.listdir(site_dir)):
+    try:
+        names = sorted(os.listdir(site_dir))
+    except OSError as exc:
+        print("pthole: skipping %s: %s" % (site_dir, exc.strerror or exc), file=sys.stderr)
+        return 0, findings
+    for name in names:
         full = os.path.join(site_dir, name)
         if not os.path.isfile(full):
             continue

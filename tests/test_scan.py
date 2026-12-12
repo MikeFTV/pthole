@@ -148,3 +148,26 @@ def test_default_scan_runs_on_this_interpreter():
     report = S.scan()
     assert isinstance(report.pth_files, int)
     assert os.path.isdir(report.site_dirs[0]) if report.site_dirs else True
+
+
+def test_missing_site_dir_is_skipped(tmp_path):
+    count, found = S.scan_site_dir(str(tmp_path / "gone"))
+    assert (count, found) == (0, [])
+
+
+def test_unreadable_site_dir_does_not_abort_scan(tmp_path, monkeypatch):
+    good = make_site(tmp_path, {"x.pth": PAYLOAD + "\n"}) / "lib" / "python3.11" / "site-packages"
+    bad = tmp_path / "bad"
+    bad.mkdir()
+    monkeypatch.setattr(S, "default_site_dirs", lambda: [str(bad), str(good)])
+    real = os.listdir
+
+    def fake(path="."):
+        if str(path) == str(bad):
+            raise PermissionError(13, "denied", str(path))
+        return real(path)
+
+    monkeypatch.setattr(S.os, "listdir", fake)
+    report = S.scan()
+    assert report.pth_files == 1
+    assert by_file(report, "x.pth")[0].level == "danger"
