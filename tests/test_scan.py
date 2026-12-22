@@ -29,6 +29,18 @@ def by_file(report, name):
     return [f for f in report.findings if f.file == name]
 
 
+def test_only_python_line_breaks_split_pth_lines(tmp_path):
+    # site.addpackage only splits on \n, \r\n and \r, so this is one path line, not code.
+    for sep in ("\x0c", "\x1c", "\x1d", "\x1e", "\x85", "\u2028", "\u2029"):
+        venv = make_site(tmp_path / ("s%d" % ord(sep)), {"a.pth": "/opt/a%simport os; exec(%r)\n" % (sep, PAYLOAD)})
+        assert not by_file(S.scan([str(venv)]), "a.pth")
+
+
+def test_cr_line_break_still_splits_pth_lines(tmp_path):
+    venv = make_site(tmp_path, {"a.pth": "/opt/a\r" + PAYLOAD + "\r\n"})
+    assert by_file(S.scan([str(venv)]), "a.pth")[0].level == "danger"
+
+
 def test_plain_path_lines_are_not_hooks(tmp_path):
     venv = make_site(tmp_path, {"paths.pth": "/some/dir\n../other\n"})
     report = S.scan([str(venv)])

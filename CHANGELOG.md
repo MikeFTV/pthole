@@ -3,6 +3,13 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.1.2] - 2026-12-22
+
+### Fixed
+- A `.pth` line is now split like Python does (only on `\n`, `\r\n` and `\r`).
+  Form feed, `\x1c`-`\x1e`, `\x85` and the Unicode line and paragraph
+  separators no longer produce a false DANGER on a line Python reads as a path.
+
 ## [0.1.1] - 2026-12-12
 
 ### Fixed

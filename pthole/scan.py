@@ -235,7 +235,8 @@ def scan_site_dir(site_dir: str) -> Tuple[int, List[Finding]]:
 def _scan_pth(site_dir: str, name: str, full: str, owner: Optional[str]) -> List[Finding]:
     out: List[Finding] = []
     try:
-        lines = _read(full).splitlines()
+        # Like site.addpackage: only \n, \r\n and \r end a line (_read translates them to \n).
+        lines = _read(full).split("\n")
     except OSError:
         return out
     for no, line in enumerate(lines, 1):
